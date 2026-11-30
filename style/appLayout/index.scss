@@ -1,0 +1,39 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+.admin-sidebar .dx-treeview-item {
+  min-height: 44px;
+  border-radius: 6px;
+}
+
+.admin-sidebar .dx-treeview-item-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-sidebar .dx-treeview-node {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.admin-header .dx-toolbar {
+  background: transparent;
+}
+
+.admin-sidebar .dx-treeview {
+  height: 100%;
+}
