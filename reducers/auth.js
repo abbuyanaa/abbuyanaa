@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createAction, createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   user: null,
@@ -7,7 +7,11 @@ const initialState = {
   error: null,
 };
 
-const auth = createSlice({
+export const loginRequest = createAction('auth/loginRequest');
+export const sessionRequest = createAction('auth/sessionRequest');
+export const logoutRequest = createAction('auth/logoutRequest');
+
+const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
@@ -52,13 +56,10 @@ const auth = createSlice({
 });
 
 export const {
-  loginRequest,
   loginSuccess,
   loginFailure,
-  sessionRequest,
   sessionSuccess,
-  logoutRequest,
   logoutSuccess,
-} = auth.actions;
+} = authSlice.actions;
 
-export default auth.reducer;
+export default authSlice.reducer;

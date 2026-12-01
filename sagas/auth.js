@@ -1,6 +1,4 @@
-import {
-  call, put, takeLatest, takeLeading, all,
-} from 'redux-saga/effects';
+import { call, put, takeLatest, takeLeading, all } from 'redux-saga/effects';
 
 import {
   signInWithEmailAndPassword, signOut, setPersistence, inMemoryPersistence,
@@ -13,7 +11,7 @@ import {
   loginFailure,
   sessionRequest, sessionSuccess,
   logoutRequest, logoutSuccess,
-} from './auth';
+} from '@/reducers/auth';
 
 const SESSION_URL = '/api/auth/session';
 
@@ -99,7 +97,7 @@ function* logoutSaga() {
   }
 }
 
-export default function* auth() {
+export default function* authSaga() {
   yield all([
     takeLeading(loginRequest.type, loginSaga),
     takeLatest(sessionRequest.type, sessionSaga),

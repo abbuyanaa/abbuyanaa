@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -17,9 +17,9 @@ import LoadPanel from 'devextreme-react/load-panel';
 import {
   loginRequest,
   sessionRequest,
-} from '@/store/auth/authSlice';
+} from '@/reducers/auth';
 
-export default function LoginPage() {
+const LoginPage = () => {
   const router = useRouter();
   const dispatch = useDispatch();
 
@@ -27,7 +27,9 @@ export default function LoginPage() {
     (state) => state.auth
   );
 
-  const formData = useRef({
+  const formRef = useRef();
+
+  const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
@@ -46,9 +48,12 @@ export default function LoginPage() {
   const onSubmit = (e) => {
     e.preventDefault();
 
-    dispatch(loginRequest({
-      ...formData.current,
-    }));
+    const formData = formRef.current?.instance()?.option('formData') || {};
+    if (formData.email === '' || formData.password === '') {
+      return;
+    }
+
+    dispatch(loginRequest(formData));
   };
 
   return (
@@ -70,53 +75,59 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <form onSubmit={onSubmit}>
-          <Form
-            formData={formData.current}
-            labelMode="floating"
-            showColonAfterLabel={false}
-            disabled={loading}
+        <Form
+          ref={formRef}
+          formData={formData}
+          labelMode="floating"
+          showColonAfterLabel={false}
+          onFieldDataChanged={(e) => {
+            setFormData((prev) => ({
+              ...prev,
+              [e.dataField]: e.value,
+            }));
+          }}
+          disabled={loading}
+        >
+          <SimpleItem
+            dataField="email"
+            editorType="dxTextBox"
+            editorOptions={{
+              mode: 'email',
+              stylingMode: 'outlined',
+              height: 46,
+            }}
           >
-            <SimpleItem
-              dataField="email"
-              editorType="dxTextBox"
-              editorOptions={{
-                mode: 'email',
-                stylingMode: 'outlined',
-                height: 46,
-              }}
-            >
-              <Label text="이메일" />
-              <RequiredRule />
-              <EmailRule />
-            </SimpleItem>
+            <Label text="이메일" />
+            <RequiredRule />
+            <EmailRule />
+          </SimpleItem>
 
-            <SimpleItem
-              dataField="password"
-              editorType="dxTextBox"
-              editorOptions={{
-                mode: 'password',
-                stylingMode: 'outlined',
-                height: 46,
-              }}
-            >
-              <Label text="비밀번호" />
-              <RequiredRule />
-            </SimpleItem>
+          <SimpleItem
+            dataField="password"
+            editorType="dxTextBox"
+            editorOptions={{
+              mode: 'password',
+              stylingMode: 'outlined',
+              height: 46,
+            }}
+          >
+            <Label text="비밀번호" />
+            <RequiredRule />
+          </SimpleItem>
 
-            <ButtonItem
-              horizontalAlignment="stretch"
-              buttonOptions={{
-                text: '로그인',
-                type: 'default',
-                stylingMode: 'contained',
-                useSubmitBehavior: true,
-                height: 44,
-                disabled: loading,
-              }}
-            />
-          </Form>
-        </form>
+          <ButtonItem
+            horizontalAlignment="stretch"
+            buttonOptions={{
+              text: '로그인',
+              type: 'default',
+              stylingMode: 'contained',
+              useSubmitBehavior: true,
+              height: 44,
+              disabled: loading,
+              onClick: onSubmit,
+            }}
+          />
+        </Form>
 
         {error && (
           <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">
@@ -136,4 +147,6 @@ export default function LoginPage() {
       />
     </div>
   );
-}
+};
+
+export default LoginPage;

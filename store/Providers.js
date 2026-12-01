@@ -2,17 +2,17 @@
 
 import { useRef } from 'react';
 import { Provider } from 'react-redux';
-import { makeStore } from '@/store/store';
+import createStore from './configureStore';
 
-export default function Providers({ children }) {
-  const storeRef = useRef(null);
+export default function Providers({ children, preloadedState }) {
+  const store = useRef();
 
-  if (!storeRef.current) {
-    storeRef.current = makeStore();
+  if (!store.current) {
+    store.current = createStore(preloadedState);
   }
 
   return (
-    <Provider store={storeRef.current}>
+    <Provider store={store.current}>
       {children}
     </Provider>
   );

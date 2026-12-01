@@ -6,7 +6,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import TreeView from 'devextreme-react/tree-view';
 import { navigation } from './navigation';
 
-export default function Sidebar({ onNavigate }) {
+const Sidebar = ({ onNavigate }) => {
   const router = useRouter();
   const pathname = usePathname();
   const treeRef = useRef(null);
@@ -59,4 +59,6 @@ export default function Sidebar({ onNavigate }) {
 
     </aside>
   );
-}
+};
+
+export default Sidebar;

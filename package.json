@@ -11,9 +11,10 @@
   "dependencies": {
     "@next/env": "^16.4.6",
     "@reduxjs/toolkit": "^2.15.0",
+    "devextreme": "^26.1.6",
+    "devextreme-react": "^26.1.6",
     "firebase": "^13.3.0",
     "firebase-admin": "^14.5.1",
-    "lucide-react": "^1.72.0",
     "next": "16.4.5",
     "postcss": "^8.5.33",
     "react": "19.3.0",
