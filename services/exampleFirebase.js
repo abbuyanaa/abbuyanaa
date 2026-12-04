@@ -1,4 +1,4 @@
-import { db } from '@/lib/firebase';
+import { db } from '@/firebase/firebaseClient';
 
 import {
   collection, addDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp,

@@ -34,6 +34,8 @@ const LoginPage = () => {
     password: '',
   });
 
+  const [showPassword, setShowPassword] = useState(false);
+
   useEffect(() => {
     dispatch(sessionRequest());
   }, [dispatch]);
@@ -48,102 +50,170 @@ const LoginPage = () => {
   const onSubmit = (e) => {
     e.preventDefault();
 
-    const formData = formRef.current?.instance()?.option('formData') || {};
-    if (formData.email === '' || formData.password === '') {
+    const form = formRef.current?.instance();
+    if (!form || !form.validate().isValid) {
       return;
     }
 
-    dispatch(loginRequest(formData));
+    dispatch(loginRequest(form.option('formData')));
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
+    <div className="login-container">
+      <div className="login-wrapper">
+        <div className="login-card">
+          {/* Logo Section */}
+          <div className="login-header">
+            <div className="login-logo">
+              <i className="dx-icon-home" />
+            </div>
 
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-600 text-white">
-            <i className="dx-icon-home text-2xl" />
+            <h1 className="login-title">로그인</h1>
+            <p className="login-subtitle">계정에 접속하여 계속하세요</p>
           </div>
 
-          <h1 className="text-2xl font-bold">
-            Admin Panel
-          </h1>
+          {/* Form */}
+          <form onSubmit={onSubmit} className="login-form">
+            <Form
+              ref={formRef}
+              formData={formData}
+              labelMode="floating"
+              showColonAfterLabel={false}
+              onFieldDataChanged={(e) => {
+                setFormData((prev) => ({
+                  ...prev,
+                  [e.dataField]: e.value,
+                }));
+              }}
+              disabled={loading}
+            >
+              <div className="form-group">
+                <div className="form-input-wrapper">
+                  <SimpleItem
+                    dataField="email"
+                    editorType="dxTextBox"
+                    editorOptions={{
+                      mode: 'email',
+                      stylingMode: 'outlined',
+                      height: 48,
+                      placeholder: '이메일 주소를 입력하세요',
+                    }}
+                  >
+                    <Label text="이메일" />
+                    <RequiredRule />
+                    <EmailRule />
+                  </SimpleItem>
+                  <div className="form-icon">
+                    <i className="dx-icon-email" />
+                  </div>
+                </div>
+              </div>
 
-          <p className="mt-2 text-sm text-slate-500">
-            관리자 계정으로 로그인하세요.
-          </p>
+              <div className="form-group">
+                <div className="form-input-wrapper">
+                  <SimpleItem
+                    dataField="password"
+                    editorType="dxTextBox"
+                    editorOptions={{
+                      mode: showPassword ? 'text' : 'password',
+                      stylingMode: 'outlined',
+                      height: 48,
+                      placeholder: '비밀번호를 입력하세요',
+                    }}
+                  >
+                    <Label text="비밀번호" />
+                    <RequiredRule />
+                  </SimpleItem>
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="toggle-password-btn"
+                  >
+                    <i className={`dx-icon-${showPassword ? 'closed' : 'clear'}`} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="form-options">
+                <label className="remember-me">
+                  <input
+                    type="checkbox"
+                    disabled={loading}
+                  />
+                  <label>로그인 유지</label>
+                </label>
+                <a href="#" className="forgot-password-link">
+                  비밀번호 찾기
+                </a>
+              </div>
+
+              <ButtonItem
+                horizontalAlignment="stretch"
+                buttonOptions={{
+                  text: loading ? '로그인 중...' : '로그인',
+                  type: 'default',
+                  stylingMode: 'contained',
+                  useSubmitBehavior: true,
+                  height: 48,
+                  disabled: loading,
+                  elementAttr: {
+                    class: 'login-button'
+                  }
+                }}
+              />
+            </Form>
+          </form>
+
+          {/* Error Message */}
+          {error && (
+            <div role="alert" className="error-message">
+              <i className="dx-icon-error error-icon" />
+              <div className="error-text">{error}</div>
+            </div>
+          )}
+
+          {/* Divider */}
+          <div className="divider">
+            <div className="divider-line" />
+            <span className="divider-text">또는</span>
+            <div className="divider-line" />
+          </div>
+
+          {/* Sign Up Link */}
+          <div className="signup-section">
+            <p className="signup-text">
+              계정이 없으신가요?{' '}
+              <a href="/signup" className="signup-link">
+                가입하기
+              </a>
+            </p>
+          </div>
+
+          {/* Footer */}
+          <p className="login-footer">Firebase Authentication</p>
         </div>
 
-        <Form
-          ref={formRef}
-          formData={formData}
-          labelMode="floating"
-          showColonAfterLabel={false}
-          onFieldDataChanged={(e) => {
-            setFormData((prev) => ({
-              ...prev,
-              [e.dataField]: e.value,
-            }));
-          }}
-          disabled={loading}
-        >
-          <SimpleItem
-            dataField="email"
-            editorType="dxTextBox"
-            editorOptions={{
-              mode: 'email',
-              stylingMode: 'outlined',
-              height: 46,
-            }}
-          >
-            <Label text="이메일" />
-            <RequiredRule />
-            <EmailRule />
-          </SimpleItem>
-
-          <SimpleItem
-            dataField="password"
-            editorType="dxTextBox"
-            editorOptions={{
-              mode: 'password',
-              stylingMode: 'outlined',
-              height: 46,
-            }}
-          >
-            <Label text="비밀번호" />
-            <RequiredRule />
-          </SimpleItem>
-
-          <ButtonItem
-            horizontalAlignment="stretch"
-            buttonOptions={{
-              text: '로그인',
-              type: 'default',
-              stylingMode: 'contained',
-              useSubmitBehavior: true,
-              height: 44,
-              disabled: loading,
-              onClick: onSubmit,
-            }}
-          />
-        </Form>
-
-        {error && (
-          <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">
-            {error}
+        {/* Features info */}
+        <div className="info-cards">
+          <div className="info-card">
+            <i className="dx-icon-lock info-icon" />
+            <p className="info-title">보안</p>
           </div>
-        )}
-
-        <p className="mt-6 text-center text-xs text-slate-400">
-          Firebase Authentication
-        </p>
+          <div className="info-card">
+            <i className="dx-icon-privacy info-icon" />
+            <p className="info-title">개인정보</p>
+          </div>
+          <div className="info-card">
+            <i className="dx-icon-info info-icon" />
+            <p className="info-title">지원</p>
+          </div>
+        </div>
       </div>
 
       <LoadPanel
         visible={loading}
         shading={true}
-        message="처리 중..."
+        message="로그인 중..."
       />
     </div>
   );

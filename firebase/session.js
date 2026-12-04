@@ -22,7 +22,17 @@ export async function getSessionUser() {
       photoURL: user.picture ?? '',
       admin: user.admin === true,
     };
-  } catch {
-    return null;
+  } catch (error) {
+    if ([
+      'auth/argument-error',
+      'auth/invalid-session-cookie',
+      'auth/session-cookie-expired',
+      'auth/session-cookie-revoked',
+      'auth/user-disabled',
+      'auth/user-not-found',
+    ].includes(error.code)) {
+      return null;
+    }
+    throw error;
   }
 }

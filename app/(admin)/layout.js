@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-import Layout from '@/components/layout/Layout';
+import Layout from '@/components/AppLayout/Layout';
 import { getSessionUser } from '@/firebase/session';
 
 const AdminLayout = async ({

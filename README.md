@@ -1,5 +1,35 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Firebase authentication
+
+Enable the Email/Password sign-in provider in Firebase Authentication and create
+users in the Firebase console. Registration is not available in the app.
+Configure these variables in an ignored `.env.local` file:
+
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+FIREBASE_PROJECT_ID=
+FIREBASE_CLIENT_EMAIL=
+FIREBASE_PRIVATE_KEY=
+APP_ORIGIN=http://localhost:3000
+```
+
+The `FIREBASE_*` server values come from a Firebase service account; keep them
+secret. Store private-key line breaks as `\n`. Set `APP_ORIGIN` to the exact
+public origin (scheme, host and port, without a trailing slash) in each
+environment. Restart the server after changing environment variables.
+
+Existing users can sign in at `/login`; the server stores a five-day HTTP-only
+session cookie and checks it on subsequent requests. Logout clears the cookie.
+Only users with the Firebase custom claim `admin: true` can access `/admin`.
+Set this claim using the Firebase Admin SDK in a trusted environment; never set
+it from client code.
+
 ## Getting Started
 
 First, run the development server:

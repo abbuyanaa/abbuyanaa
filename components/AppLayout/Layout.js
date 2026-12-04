@@ -12,7 +12,7 @@ import Drawer from 'devextreme-react/drawer';
 import Header from './Header';
 import Sidebar from './Sidebar';
 
-import { sessionSuccess } from '@/store/auth/authSlice';
+import { sessionSuccess } from '@/reducers/auth';
 
 const Layout = ({
   children,

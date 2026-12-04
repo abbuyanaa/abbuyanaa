@@ -34,12 +34,20 @@ const authSlice = createSlice({
 
     sessionRequest(state) {
       state.loading = true;
+      state.error = null;
     },
 
     sessionSuccess(state, action) {
       state.user = action.payload;
       state.loading = false;
       state.initialized = true;
+      state.error = null;
+    },
+
+    sessionFailure(state, action) {
+      state.loading = false;
+      state.initialized = true;
+      state.error = action.payload;
     },
 
     logoutRequest(state) {
@@ -59,6 +67,7 @@ export const {
   loginSuccess,
   loginFailure,
   sessionSuccess,
+  sessionFailure,
   logoutSuccess,
 } = authSlice.actions;
 

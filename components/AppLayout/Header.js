@@ -7,7 +7,7 @@ import { useDispatch } from 'react-redux';
 import Toolbar, { Item } from 'devextreme-react/toolbar';
 import DropDownButton from 'devextreme-react/drop-down-button';
 
-import { logoutRequest } from '@/store/auth/authSlice';
+import { logoutRequest } from '@/reducers/auth';
 
 const Header = ({
   user,

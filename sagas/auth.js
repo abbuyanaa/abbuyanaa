@@ -9,7 +9,7 @@ import { auth } from '@/firebase/firebaseClient';
 import {
   loginRequest, loginSuccess,
   loginFailure,
-  sessionRequest, sessionSuccess,
+  sessionRequest, sessionSuccess, sessionFailure,
   logoutRequest, logoutSuccess,
 } from '@/reducers/auth';
 
@@ -36,6 +36,8 @@ function* loginSaga({ payload }) {
       [credential.user, credential.user.getIdToken]
     );
 
+    yield call(signOut, auth);
+
     const response = yield call(fetch, SESSION_URL, {
       method: 'POST',
       headers: {
@@ -54,7 +56,11 @@ function* loginSaga({ payload }) {
     yield put(loginSuccess(result.user));
 
   } catch (error) {
-    yield call(signOut, auth);
+    try {
+      yield call(signOut, auth);
+    } catch (signOutError) {
+      console.error('Firebase sign-out failed:', signOutError);
+    }
     yield put(loginFailure(error.message));
   }
 }
@@ -74,13 +80,15 @@ function* sessionSaga() {
     const result = yield call([response, response.json]);
 
     yield put(sessionSuccess(result.user));
-  } catch {
-    yield put(sessionSuccess(null));
+  } catch (error) {
+    yield put(sessionFailure(error.message));
   }
 }
 
 function* logoutSaga() {
   try {
+    yield call(signOut, auth);
+
     const response = yield call(fetch, SESSION_URL, {
       method: 'DELETE',
       credentials: 'same-origin',
@@ -90,7 +98,6 @@ function* logoutSaga() {
       throw new Error('로그아웃 실패');
     }
 
-    yield call(signOut, auth);
     yield put(logoutSuccess());
   } catch (error) {
     yield put(loginFailure(error.message));

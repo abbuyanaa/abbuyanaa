@@ -3,7 +3,7 @@ export const navigation = [
     id: 'dashboard',
     text: 'Dashboard',
     icon: 'home',
-    path: '/',
+    path: '/admin',
   },
   {
     id: 'users',

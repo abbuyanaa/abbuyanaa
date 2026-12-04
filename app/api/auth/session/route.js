@@ -35,14 +35,6 @@ export async function POST(request) {
       throw new Error('Recent login required');
     }
 
-    // 관리자 권한 확인
-    if (decoded.admin !== true) {
-      return NextResponse.json(
-        { message: '관리자 권한이 없습니다.' },
-        { status: 403 }
-      );
-    }
-
     const session = await adminAuth.createSessionCookie(
       idToken,
       { expiresIn }
@@ -54,7 +46,8 @@ export async function POST(request) {
         uid: decoded.uid,
         email: decoded.email ?? '',
         displayName: decoded.name ?? '',
-        admin: true,
+        photoURL: decoded.picture ?? '',
+        admin: decoded.admin === true,
       },
     });
 
@@ -67,7 +60,8 @@ export async function POST(request) {
     });
 
     return response;
-  } catch {
+  } catch (error) {
+    console.error('Session creation failed:', error);
     return NextResponse.json(
       { message: '로그인 인증 실패' },
       { status: 401 }
@@ -80,7 +74,7 @@ export async function GET() {
   const user = await getSessionUser();
 
   return NextResponse.json(
-    { user: user?.admin ? user : null },
+    { user },
     {
       headers: {
         'Cache-Control': 'no-store',
